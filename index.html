@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>แบบทดสอบวิเคราะห์สไตล์ผู้นำองค์กร - GeniusX Model</title>
+    <title>Leadership Style Assessment - แบบทดสอบวิเคราะห์สไตล์ผู้นำ - 领导风格评估</title>
     <style>
         :root {
             --primary: #2c3e50;
@@ -48,9 +48,23 @@
             margin-bottom: 10px;
         }
         
-        h2 {
-            font-size: 1.5rem;
-            margin: 20px 0 15px;
+        .language-selector {
+            margin: 15px 0;
+        }
+        
+        .lang-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 5px 15px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn.active {
+            background: white;
             color: var(--primary);
         }
         
@@ -61,41 +75,6 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             margin-bottom: 30px;
             line-height: 1.8;
-        }
-        
-        .dimensions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .dimension-card {
-            background-color: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            border-left: 4px solid var(--secondary);
-        }
-        
-        .dimension-card h3 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .dimension-card .dimension-code {
-            display: inline-block;
-            background-color: var(--secondary);
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 30px;
-            margin-right: 10px;
-            font-weight: bold;
         }
         
         .question-section {
@@ -238,10 +217,6 @@
                 grid-template-columns: 1fr;
             }
             
-            .dimensions-grid {
-                grid-template-columns: 1fr;
-            }
-            
             .likert-scale {
                 flex-wrap: wrap;
             }
@@ -256,18 +231,24 @@
 <body>
     <div class="container">
         <header>
-            <h1>แบบทดสอบวิเคราะห์สไตล์ผู้นำองค์กร</h1>
-            <p>ค้นหาว่าคุณคือผู้นำประเภทใดตาม GeniusX Model</p>
+            <h1 id="main-title">แบบทดสอบวิเคราะห์สไตล์ผู้นำองค์กร</h1>
+            <p id="sub-title">ค้นหาว่าคุณคือผู้นำประเภทใดตาม GeniusX Model</p>
+            
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="th">ไทย</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+            </div>
         </header>
         
         <section class="intro">
-            <h2>เกี่ยวกับแบบทดสอบ</h2>
-            <p>แบบทดสอบนี้จะช่วยวิเคราะห์สไตล์การเป็นผู้นำของคุณตาม GeniusX Model ซึ่งแบ่งผู้นำออกเป็น 6 มิติหลัก (G, E, N, I, U, S) เพื่อช่วยให้คุณเข้าใจจุดแข็ง จุดที่ต้องพัฒนาของตัวเอง และสามารถสร้างทีมงานที่เสริมจุดแข็งของคุณได้อย่างมีประสิทธิภาพ</p>
-            <p>แบบทดสอบประกอบด้วย 36 คำถาม กรุณาตอบตามความเป็นจริงของคุณมากที่สุด โดยให้คะแนนจาก 1 (ไม่เห็นด้วยเลย) ถึง 5 (เห็นด้วยมาก)</p>
+            <h2 id="about-title">เกี่ยวกับแบบทดสอบ</h2>
+            <p id="about-text-1">แบบทดสอบนี้จะช่วยวิเคราะห์สไตล์การเป็นผู้นำของคุณตาม GeniusX Model ซึ่งแบ่งผู้นำออกเป็น 6 มิติหลัก (G, E, N, I, U, S) เพื่อช่วยให้คุณเข้าใจจุดแข็ง จุดที่ต้องพัฒนาของตัวเอง และสามารถสร้างทีมงานที่เสริมจุดแข็งของคุณได้อย่างมีประสิทธิภาพ</p>
+            <p id="about-text-2">แบบทดสอบประกอบด้วย 36 คำถาม กรุณาตอบตามความเป็นจริงของคุณมากที่สุด โดยให้คะแนนจาก 1 (ไม่เห็นด้วยเลย) ถึง 5 (เห็นด้วยมาก)</p>
         </section>
         
         <section class="question-section">
-            <h2>คำถามแบบทดสอบ</h2>
+            <h2 id="questions-title">คำถามแบบทดสอบ</h2>
             <form id="leadership-quiz">
                 <!-- คำถามจะถูกเพิ่มโดย JavaScript -->
             </form>
@@ -276,8 +257,8 @@
         
         <section id="results-section" class="results-section">
             <div class="results-header">
-                <h2>ผลการวิเคราะห์สไตล์ผู้นำของคุณ</h2>
-                <p>สไตล์หลัก: <span id="primary-type"></span></p>
+                <h2 id="results-title">ผลการวิเคราะห์สไตล์ผู้นำของคุณ</h2>
+                <p id="primary-type-text">สไตล์หลัก: <span id="primary-type"></span></p>
             </div>
             
             <div class="radar-chart-container">
@@ -290,22 +271,22 @@
             
             <div class="profile-details">
                 <div class="profile-card">
-                    <h3>จุดแข็งหลัก</h3>
+                    <h3 id="strengths-title">จุดแข็งหลัก</h3>
                     <p id="strengths"></p>
                 </div>
                 <div class="profile-card">
-                    <h3>จุดที่ต้องระวัง</h3>
+                    <h3 id="risks-title">จุดที่ต้องระวัง</h3>
                     <p id="risks"></p>
                 </div>
             </div>
             
             <div class="team-recommendation">
-                <h3>คำแนะนำการสร้างทีม</h3>
+                <h3 id="team-title">คำแนะนำการสร้างทีม</h3>
                 <p id="team-recommendation"></p>
             </div>
             
             <div class="profile-card">
-                <h3>บทบาทที่เหมาะสม</h3>
+                <h3 id="roles-title">บทบาทที่เหมาะสม</h3>
                 <p id="suitable-roles"></p>
             </div>
         </section>
@@ -313,161 +294,499 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // ข้อมูลคำถามแบ่งตามหมวด
-        const questions = [
-            // G - Game Changer (6 คำถาม)
-            { category: 'G', text: 'ผมมักมองเห็นโอกาสใหม่ๆ ที่คนอื่นยังไม่เห็น' },
-            { category: 'G', text: 'ผมชอบคิดถึงอนาคตและแนวโน้มที่จะเกิดขึ้น' },
-            { category: 'G', text: 'ผมมักมีวิสัยทัศน์ที่ชัดเจนเกี่ยวกับทิศทางขององค์กร' },
-            { category: 'G', text: 'ผมชอบท้าทายแนวคิดและวิธีการเดิมๆ' },
-            { category: 'G', text: 'ผมเชื่อว่าการเปลี่ยนแปลงเป็นสิ่งจำเป็นสำหรับความสำเร็จ' },
-            { category: 'G', text: 'ผมมักเป็นคนเสนอไอเดียใหม่ๆ ก่อนใคร' },
-            
-            // E - Entrepreneur (6 คำถาม)
-            { category: 'E', text: 'ผมรู้สึกกระตือรือร้นเมื่อได้เริ่มโปรเจกต์ใหม่แม้ยังไม่มีข้อมูลครบ' },
-            { category: 'E', text: 'ผมตัดสินใจได้รวดเร็วเมื่อมีโอกาสทางธุรกิจ' },
-            { category: 'E', text: 'ผมไม่กล้าเสี่ยงเมื่อเห็นโอกาสที่ดี' },
-            { category: 'E', text: 'ผมชอบลงมือทำมากกว่าคิดวิเคราะห์นานๆ' },
-            { category: 'E', text: 'ผมรู้สึกไม่สบายใจเมื่อต้องรอคอยการตัดสินใจ' },
-            { category: 'E', text: 'ผมมักเป็นคนเริ่มต้นโครงการใหม่ๆ ในองค์กร' },
-            
-            // N - Networking (6 คำถาม)
-            { category: 'N', text: 'ผมเชื่อว่าความสำเร็จมาจากเครือข่ายที่ดีมากกว่าทำงานคนเดียว' },
-            { category: 'N', text: 'ผมรู้สึกมีความสุขเมื่อได้พบปะผู้คนใหม่ๆ' },
-            { category: 'N', text: 'ผมสามารถสร้างความสัมพันธ์ที่ดีกับคนได้อย่างรวดเร็ว' },
-            { category: 'N', text: 'ผมมักเป็นคนประสานงานระหว่างทีมหรือหน่วยงานต่างๆ' },
-            { category: 'N', text: 'ผมเชื่อว่าการทำงานเป็นทีมสำคัญกว่าการทำงานเดี่ยว' },
-            { category: 'N', text: 'ผมใช้เวลาส่วนใหญ่ในการสื่อสารกับคนทั้งในและนอกองค์กร' },
-            
-            // I - Information (6 คำถาม)
-            { category: 'I', text: 'ผมไม่ตัดสินใจจนกว่าจะวิเคราะห์ข้อมูลครบถ้วน' },
-            { category: 'I', text: 'ผมชอบทำงานกับข้อมูลและตัวเลข' },
-            { category: 'I', text: 'ผมมักตรวจสอบความถูกต้องของข้อมูลก่อนนำไปใช้' },
-            { category: 'I', text: 'ผมรู้สึกไม่สบายใจเมื่อต้องตัดสินใจโดยไม่มีข้อมูลเพียงพอ' },
-            { category: 'I', text: 'ผมเชื่อว่าการตัดสินใจที่ดีต้องอาศัยข้อมูลที่ถูกต้อง' },
-            { category: 'I', text: 'ผมมักเป็นคนที่ทีมมาขอคำปรึกษาในเรื่องข้อมูลและข้อเท็จจริง' },
-            
-            // U - Unique/Creative (6 คำถาม)
-            { category: 'U', text: 'ผมมักหาวิธีใหม่ๆ ที่แตกต่างจากสิ่งที่มีอยู่แล้ว' },
-            { category: 'U', text: 'ผมชอบสร้างสรรค์สิ่งใหม่ที่ไม่เหมือนใคร' },
-            { category: 'U', text: 'ผมรู้สึกเบื่อกับงานประจำหรือวิธีการเดิมๆ' },
-            { category: 'U', text: 'ผมมักมีแนวทางหรือวิธีการที่เป็นเอกลักษณ์ของตัวเอง' },
-            { category: 'U', text: 'ผมเชื่อว่าความคิดสร้างสรรค์สำคัญกว่าการทำตามกฎเกณฑ์' },
-            { category: 'U', text: 'ผมชอบท้าทายบรรทัดฐานและวิธีการเดิมๆ' },
-            
-            // S - Sharing/Social Impact (6 คำถาม)
-            { category: 'S', text: 'ผมมักให้ความสำคัญกับความสุขของทีมมากกว่าผลลัพธ์ระยะสั้น' },
-            { category: 'S', text: 'ผมเชื่อว่าองค์กรควรมีส่วนร่วมกับสังคมและชุมชน' },
-            { category: 'S', text: 'ผมมักพิจารณาผลกระทบต่อผู้มีส่วนได้ส่วนเสียก่อนตัดสินใจ' },
-            { category: 'S', text: 'ผมรู้สึกเป็นสุขเมื่อได้ช่วยเหลือผู้อื่นให้ประสบความสำเร็จ' },
-            { category: 'S', text: 'ผมเชื่อว่าการสร้างวัฒนธรรมองค์กรที่ดีสำคัญกว่าผลกำไร' },
-            { category: 'S', text: 'ผมมักเป็นคนที่ทีมมาขอคำปรึกษาในเรื่องส่วนตัว' }
-        ];
+        // ข้อมูลภาษา
+        const translations = {
+            th: {
+                // ส่วนหัว
+                mainTitle: "แบบทดสอบวิเคราะห์สไตล์ผู้นำองค์กร",
+                subTitle: "ค้นหาว่าคุณคือผู้นำประเภทใดตาม GeniusX Model",
+                aboutTitle: "เกี่ยวกับแบบทดสอบ",
+                aboutText1: "แบบทดสอบนี้จะช่วยวิเคราะห์สไตล์การเป็นผู้นำของคุณตาม GeniusX Model ซึ่งแบ่งผู้นำออกเป็น 6 มิติหลัก (G, E, N, I, U, S) เพื่อช่วยให้คุณเข้าใจจุดแข็ง จุดที่ต้องพัฒนาของตัวเอง และสามารถสร้างทีมงานที่เสริมจุดแข็งของคุณได้อย่างมีประสิทธิภาพ",
+                aboutText2: "แบบทดสอบประกอบด้วย 36 คำถาม กรุณาตอบตามความเป็นจริงของคุณมากที่สุด โดยให้คะแนนจาก 1 (ไม่เห็นด้วยเลย) ถึง 5 (เห็นด้วยมาก)",
+                questionsTitle: "คำถามแบบทดสอบ",
+                submitBtn: "วิเคราะห์ผลลัพธ์",
+                resultsTitle: "ผลการวิเคราะห์สไตล์ผู้นำของคุณ",
+                primaryTypeText: "สไตล์หลัก:",
+                strengthsTitle: "จุดแข็งหลัก",
+                risksTitle: "จุดที่ต้องระวัง",
+                teamTitle: "คำแนะนำการสร้างทีม",
+                rolesTitle: "บทบาทที่เหมาะสม",
+                // ตัวเลือก Likert Scale
+                likert1: "ไม่เห็นด้วยเลย",
+                likert2: "ไม่เห็นด้วย",
+                likert3: "เฉยๆ",
+                likert4: "เห็นด้วย",
+                likert5: "เห็นด้วยมาก"
+            },
+            en: {
+                mainTitle: "Leadership Style Assessment",
+                subTitle: "Discover what type of leader you are according to the GeniusX Model",
+                aboutTitle: "About This Assessment",
+                aboutText1: "This assessment will analyze your leadership style according to the GeniusX Model, which categorizes leaders into 6 main dimensions (G, E, N, I, U, S) to help you understand your strengths, development areas, and build a team that complements your abilities effectively.",
+                aboutText2: "The assessment consists of 36 questions. Please answer as honestly as possible, rating from 1 (Strongly Disagree) to 5 (Strongly Agree).",
+                questionsTitle: "Assessment Questions",
+                submitBtn: "Analyze Results",
+                resultsTitle: "Your Leadership Style Analysis Results",
+                primaryTypeText: "Primary Style:",
+                strengthsTitle: "Key Strengths",
+                risksTitle: "Potential Risks",
+                teamTitle: "Team Building Recommendations",
+                rolesTitle: "Suitable Roles",
+                likert1: "Strongly Disagree",
+                likert2: "Disagree",
+                likert3: "Neutral",
+                likert4: "Agree",
+                likert5: "Strongly Agree"
+            },
+            zh: {
+                mainTitle: "领导风格评估",
+                subTitle: "根据GeniusX模型发现您的领导类型",
+                aboutTitle: "关于此评估",
+                aboutText1: "本评估将根据GeniusX模型分析您的领导风格，该模型将领导者分为6个主要维度（G、E、N、I、U、S），帮助您了解自己的优势、发展领域，并建立能够有效补充您能力的团队。",
+                aboutText2: "评估包含36个问题。请尽可能如实回答，评分从1（非常不同意）到5（非常同意）。",
+                questionsTitle: "评估问题",
+                submitBtn: "分析结果",
+                resultsTitle: "您的领导风格分析结果",
+                primaryTypeText: "主要风格：",
+                strengthsTitle: "主要优势",
+                risksTitle: "潜在风险",
+                teamTitle: "团队建设建议",
+                rolesTitle: "适合的角色",
+                likert1: "非常不同意",
+                likert2: "不同意",
+                likert3: "中立",
+                likert4: "同意",
+                likert5: "非常同意"
+            }
+        };
+
+        // ข้อมูลคำถามแบ่งตามภาษา
+        const questions = {
+            th: [
+                // G - Game Changer (6 คำถาม)
+                { category: 'G', text: 'ฉันมักมองเห็นโอกาสใหม่ๆ ที่คนอื่นยังไม่เห็น' },
+                { category: 'G', text: 'ฉันชอบคิดถึงอนาคตและแนวโน้มที่จะเกิดขึ้น' },
+                { category: 'G', text: 'ฉันมักมีวิสัยทัศน์ที่ชัดเจนเกี่ยวกับทิศทางขององค์กร' },
+                { category: 'G', text: 'ฉันชอบท้าทายแนวคิดและวิธีการเดิมๆ' },
+                { category: 'G', text: 'ฉันเชื่อว่าการเปลี่ยนแปลงเป็นสิ่งจำเป็นสำหรับความสำเร็จ' },
+                { category: 'G', text: 'ฉันมักเป็นคนเสนอไอเดียใหม่ๆ ก่อนใคร' },
+                
+                // E - Entrepreneur (6 คำถาม)
+                { category: 'E', text: 'ฉันรู้สึกกระตือรือร้นเมื่อได้เริ่มโปรเจกต์ใหม่แม้ยังไม่มีข้อมูลครบ' },
+                { category: 'E', text: 'ฉันตัดสินใจได้รวดเร็วเมื่อมีโอกาสทางธุรกิจ' },
+                { category: 'E', text: 'ฉันไม่กล้าเสี่ยงเมื่อเห็นโอกาสที่ดี' },
+                { category: 'E', text: 'ฉันชอบลงมือทำมากกว่าคิดวิเคราะห์นานๆ' },
+                { category: 'E', text: 'ฉันรู้สึกไม่สบายใจเมื่อต้องรอคอยการตัดสินใจ' },
+                { category: 'E', text: 'ฉันมักเป็นคนเริ่มต้นโครงการใหม่ๆ ในองค์กร' },
+                
+                // N - Networking (6 คำถาม)
+                { category: 'N', text: 'ฉันเชื่อว่าความสำเร็จมาจากเครือข่ายที่ดีมากกว่าทำงานคนเดียว' },
+                { category: 'N', text: 'ฉันรู้สึกมีความสุขเมื่อได้พบปะผู้คนใหม่ๆ' },
+                { category: 'N', text: 'ฉันสามารถสร้างความสัมพันธ์ที่ดีกับคนได้อย่างรวดเร็ว' },
+                { category: 'N', text: 'ฉันมักเป็นคนประสานงานระหว่างทีมหรือหน่วยงานต่างๆ' },
+                { category: 'N', text: 'ฉันเชื่อว่าการทำงานเป็นทีมสำคัญกว่าการทำงานเดี่ยว' },
+                { category: 'N', text: 'ฉันใช้เวลาส่วนใหญ่ในการสื่อสารกับคนทั้งในและนอกองค์กร' },
+                
+                // I - Information (6 คำถาม)
+                { category: 'I', text: 'ฉันไม่ตัดสินใจจนกว่าจะวิเคราะห์ข้อมูลครบถ้วน' },
+                { category: 'I', text: 'ฉันชอบทำงานกับข้อมูลและตัวเลข' },
+                { category: 'I', text: 'ฉันมักตรวจสอบความถูกต้องของข้อมูลก่อนนำไปใช้' },
+                { category: 'I', text: 'ฉันรู้สึกไม่สบายใจเมื่อต้องตัดสินใจโดยไม่มีข้อมูลเพียงพอ' },
+                { category: 'I', text: 'ฉันเชื่อว่าการตัดสินใจที่ดีต้องอาศัยข้อมูลที่ถูกต้อง' },
+                { category: 'I', text: 'ฉันมักเป็นคนที่ทีมมาขอคำปรึกษาในเรื่องข้อมูลและข้อเท็จจริง' },
+                
+                // U - Unique/Creative (6 คำถาม)
+                { category: 'U', text: 'ฉันมักหาวิธีใหม่ๆ ที่แตกต่างจากสิ่งที่มีอยู่แล้ว' },
+                { category: 'U', text: 'ฉันชอบสร้างสรรค์สิ่งใหม่ที่ไม่เหมือนใคร' },
+                { category: 'U', text: 'ฉันรู้สึกเบื่อกับงานประจำหรือวิธีการเดิมๆ' },
+                { category: 'U', text: 'ฉันมักมีแนวทางหรือวิธีการที่เป็นเอกลักษณ์ของตัวเอง' },
+                { category: 'U', text: 'ฉันเชื่อว่าความคิดสร้างสรรค์สำคัญกว่าการทำตามกฎเกณฑ์' },
+                { category: 'U', text: 'ฉันชอบท้าทายบรรทัดฐานและวิธีการเดิมๆ' },
+                
+                // S - Sharing/Social Impact (6 คำถาม)
+                { category: 'S', text: 'ฉันมักให้ความสำคัญกับความสุขของทีมมากกว่าผลลัพธ์ระยะสั้น' },
+                { category: 'S', text: 'ฉันเชื่อว่าองค์กรควรมีส่วนร่วมกับสังคมและชุมชน' },
+                { category: 'S', text: 'ฉันมักพิจารณาผลกระทบต่อผู้มีส่วนได้ส่วนเสียก่อนตัดสินใจ' },
+                { category: 'S', text: 'ฉันรู้สึกเป็นสุขเมื่อได้ช่วยเหลือผู้อื่นให้ประสบความสำเร็จ' },
+                { category: 'S', text: 'ฉันเชื่อว่าการสร้างวัฒนธรรมองค์กรที่ดีสำคัญกว่าผลกำไร' },
+                { category: 'S', text: 'ฉันมักเป็นคนที่ทีมมาขอคำปรึกษาในเรื่องส่วนตัว' }
+            ],
+            en: [
+                // G - Game Changer (6 questions)
+                { category: 'G', text: 'I often see new opportunities that others dont see yet' },
+                { category: 'G', text: 'I enjoy thinking about the future and emerging trends' },
+                { category: 'G', text: 'I usually have a clear vision about the direction of the organization' },
+                { category: 'G', text: 'I like challenging conventional ideas and methods' },
+                { category: 'G', text: 'I believe change is necessary for success' },
+                { category: 'G', text: 'I am often the first to propose new ideas' },
+                
+                // E - Entrepreneur (6 questions)
+                { category: 'E', text: 'I feel excited to start new projects even without complete information' },
+                { category: 'E', text: 'I make quick decisions when business opportunities arise' },
+                { category: 'E', text: 'I am not afraid to take risks when I see good opportunities' },
+                { category: 'E', text: 'I prefer taking action over prolonged analysis' },
+                { category: 'E', text: 'I feel uncomfortable waiting for decisions to be made' },
+                { category: 'E', text: 'I am usually the one who initiates new projects in the organization' },
+                
+                // N - Networking (6 questions)
+                { category: 'N', text: 'I believe success comes from good networks more than working alone' },
+                { category: 'N', text: 'I feel happy when meeting new people' },
+                { category: 'N', text: 'I can quickly build good relationships with people' },
+                { category: 'N', text: 'I often coordinate between teams or departments' },
+                { category: 'N', text: 'I believe teamwork is more important than individual work' },
+                { category: 'N', text: 'I spend most of my time communicating with people inside and outside the organization' },
+                
+                // I - Information (6 questions)
+                { category: 'I', text: 'I dont make decisions until I have analyzed all the information' },
+                { category: 'I', text: 'I enjoy working with data and numbers' },
+                { category: 'I', text: 'I usually verify the accuracy of information before using it' },
+                { category: 'I', text: 'I feel uncomfortable making decisions without sufficient information' },
+                { category: 'I', text: 'I believe good decisions require accurate information' },
+                { category: 'I', text: 'I am often the person the team consults about data and facts' },
+                
+                // U - Unique/Creative (6 questions)
+                { category: 'U', text: 'I often find new ways that are different from existing ones' },
+                { category: 'U', text: 'I enjoy creating new things that are unique' },
+                { category: 'U', text: 'I get bored with routine work or conventional methods' },
+                { category: 'U', text: 'I usually have my own unique approaches or methods' },
+                { category: 'U', text: 'I believe creativity is more important than following rules' },
+                { category: 'U', text: 'I like challenging norms and conventional methods' },
+                
+                // S - Sharing/Social Impact (6 questions)
+                { category: 'S', text: 'I often prioritize team happiness over short-term results' },
+                { category: 'S', text: 'I believe organizations should engage with society and community' },
+                { category: 'S', text: 'I usually consider the impact on stakeholders before making decisions' },
+                { category: 'S', text: 'I feel happy when helping others succeed' },
+                { category: 'S', text: 'I believe building a good organizational culture is more important than profits' },
+                { category: 'S', text: 'I am often the person the team consults about personal matters' }
+            ],
+            zh: [
+                // G - Game Changer (6 questions)
+                { category: 'G', text: '我经常看到别人尚未发现的新机会' },
+                { category: 'G', text: '我喜欢思考未来和新兴趋势' },
+                { category: 'G', text: '我通常对组织发展方向有清晰的愿景' },
+                { category: 'G', text: '我喜欢挑战传统观念和方法' },
+                { category: 'G', text: '我相信变革对成功是必要的' },
+                { category: 'G', text: '我通常是第一个提出新想法的人' },
+                
+                // E - Entrepreneur (6 questions)
+                { category: 'E', text: '即使信息不完整，我也对启动新项目感到兴奋' },
+                { category: 'E', text: '当商业机会出现时，我能快速做出决策' },
+                { category: 'E', text: '看到好机会时，我不害怕承担风险' },
+                { category: 'E', text: '与长时间分析相比，我更喜欢采取行动' },
+                { category: 'E', text: '等待决策让我感到不舒服' },
+                { category: 'E', text: '我通常是组织中启动新项目的人' },
+                
+                // N - Networking (6 questions)
+                { category: 'N', text: '我相信成功来自良好的人际网络，而非独自工作' },
+                { category: 'N', text: '认识新朋友让我感到快乐' },
+                { category: 'N', text: '我能快速与人建立良好关系' },
+                { category: 'N', text: '我经常在团队或部门之间进行协调' },
+                { category: 'N', text: '我相信团队合作比个人工作更重要' },
+                { category: 'N', text: '我大部分时间都在与组织内外的人沟通' },
+                
+                // I - Information (6 questions)
+                { category: 'I', text: '在分析所有信息之前，我不会做出决定' },
+                { category: 'I', text: '我喜欢处理数据和数字' },
+                { category: 'I', text: '在使用信息前，我通常会验证其准确性' },
+                { category: 'I', text: '在没有足够信息的情况下做决定让我感到不安' },
+                { category: 'I', text: '我相信好的决策需要准确的信息' },
+                { category: 'I', text: '团队经常向我咨询数据和事实相关问题' },
+                
+                // U - Unique/Creative (6 questions)
+                { category: 'U', text: '我经常找到与现有方法不同的新方式' },
+                { category: 'U', text: '我喜欢创造独特的新事物' },
+                { category: 'U', text: '常规工作或传统方法让我感到无聊' },
+                { category: 'U', text: '我通常有自己独特的方法或途径' },
+                { category: 'U', text: '我相信创造力比遵循规则更重要' },
+                { category: 'U', text: '我喜欢挑战规范和传统方法' },
+                
+                // S - Sharing/Social Impact (6 questions)
+                { category: 'S', text: '我通常将团队幸福感置于短期结果之上' },
+                { category: 'S', text: '我相信组织应该与社会和社区互动' },
+                { category: 'S', text: '在做决定前，我通常会考虑对利益相关者的影响' },
+                { category: 'S', text: '帮助他人成功让我感到快乐' },
+                { category: 'S', text: '我相信建立良好的组织文化比利润更重要' },
+                { category: 'S', text: '团队经常向我咨询个人事务' }
+            ]
+        };
 
         // ข้อมูลแต่ละมิติ
         const dimensions = {
             'G': {
-                name: 'Game Changer',
-                fullName: 'คนมีวิสัยทัศน์ มองอนาคต',
-                strengths: 'สร้างไอเดีย, คิดนอกกรอบ',
-                risks: 'ขาดความละเอียด',
-                roles: 'ผู้นำเชิงกลยุทธ์, Visionary'
+                name: {
+                    th: 'Game Changer - คนมีวิสัยทัศน์ มองอนาคต',
+                    en: 'Game Changer - Visionary Future Thinker',
+                    zh: 'Game Changer - 有远见的未来思考者'
+                },
+                strengths: {
+                    th: 'สร้างไอเดีย, คิดนอกกรอบ',
+                    en: 'Idea generation, out-of-the-box thinking',
+                    zh: '产生创意，跳出框架思考'
+                },
+                risks: {
+                    th: 'ขาดความละเอียด',
+                    en: 'Lack of attention to detail',
+                    zh: '缺乏对细节的关注'
+                },
+                roles: {
+                    th: 'ผู้นำเชิงกลยุทธ์, Visionary',
+                    en: 'Strategic leader, Visionary',
+                    zh: '战略领导者，远见者'
+                }
             },
             'E': {
-                name: 'Entrepreneur',
-                fullName: 'นักลงมือจริง มีพลัง',
-                strengths: 'ตัดสินใจไว, กล้าเสี่ยง',
-                risks: 'ขาดการวางแผนระยะยาว',
-                roles: 'ผู้ขับเคลื่อน, Project Leader'
+                name: {
+                    th: 'Entrepreneur - นักลงมือจริง มีพลัง',
+                    en: 'Entrepreneur - Action-oriented with energy',
+                    zh: '企业家 - 行动导向且充满活力'
+                },
+                strengths: {
+                    th: 'ตัดสินใจไว, กล้าเสี่ยง',
+                    en: 'Quick decision making, risk-taking',
+                    zh: '快速决策，敢于冒险'
+                },
+                risks: {
+                    th: 'ขาดการวางแผนระยะยาว',
+                    en: 'Lack of long-term planning',
+                    zh: '缺乏长期规划'
+                },
+                roles: {
+                    th: 'ผู้ขับเคลื่อน, Project Leader',
+                    en: 'Driver, Project Leader',
+                    zh: '推动者，项目领导者'
+                }
             },
             'N': {
-                name: 'Networking',
-                fullName: 'คนมนุษย์สัมพันธ์ เชื่อมโยงคน',
-                strengths: 'สร้างความร่วมมือ',
-                risks: 'ถูกครอบงำง่าย',
-                roles: 'Sales, PR, HR, Partnering'
+                name: {
+                    th: 'Networking - คนมนุษย์สัมพันธ์ เชื่อมโยงคน',
+                    en: 'Networking - People-oriented connector',
+                    zh: '人际网络 - 以人为本的连接者'
+                },
+                strengths: {
+                    th: 'สร้างความร่วมมือ',
+                    en: 'Building collaboration',
+                    zh: '建立协作'
+                },
+                risks: {
+                    th: 'ถูกครอบงำง่าย',
+                    en: 'Easily influenced',
+                    zh: '容易受影响'
+                },
+                roles: {
+                    th: 'Sales, PR, HR, Partnering',
+                    en: 'Sales, PR, HR, Partnering',
+                    zh: '销售，公关，人力资源，合作伙伴'
+                }
             },
             'I': {
-                name: 'Information',
-                fullName: 'นักวิเคราะห์ข้อมูล, คิดเป็นระบบ',
-                strengths: 'วางแผนแม่น, รู้รอบ',
-                risks: 'ตัดสินใจช้า',
-                roles: 'Data Analyst, Planner'
+                name: {
+                    th: 'Information - นักวิเคราะห์ข้อมูล, คิดเป็นระบบ',
+                    en: 'Information - Analytical and systematic thinker',
+                    zh: '信息 - 分析性和系统性思考者'
+                },
+                strengths: {
+                    th: 'วางแผนแม่น, รู้รอบ',
+                    en: 'Accurate planning, well-informed',
+                    zh: '精确规划，信息灵通'
+                },
+                risks: {
+                    th: 'ตัดสินใจช้า',
+                    en: 'Slow decision making',
+                    zh: '决策缓慢'
+                },
+                roles: {
+                    th: 'Data Analyst, Planner',
+                    en: 'Data Analyst, Planner',
+                    zh: '数据分析师，规划师'
+                }
             },
             'U': {
-                name: 'Unique/Creative',
-                fullName: 'คนสร้างสรรค์ มีสไตล์เฉพาะตัว',
-                strengths: 'สร้างแบรนด์, คิดต่าง',
-                risks: 'ไม่ชอบกฎ',
-                roles: 'Branding, Innovation'
+                name: {
+                    th: 'Unique/Creative - คนสร้างสรรค์ มีสไตล์เฉพาะตัว',
+                    en: 'Unique/Creative - Creative with unique style',
+                    zh: '独特/创意 - 具有独特风格的创意者'
+                },
+                strengths: {
+                    th: 'สร้างแบรนด์, คิดต่าง',
+                    en: 'Brand building, thinking differently',
+                    zh: '品牌建设，差异化思考'
+                },
+                risks: {
+                    th: 'ไม่ชอบกฎ',
+                    en: 'Dislike rules',
+                    zh: '不喜欢规则'
+                },
+                roles: {
+                    th: 'Branding, Innovation',
+                    en: 'Branding, Innovation',
+                    zh: '品牌塑造，创新'
+                }
             },
             'S': {
-                name: 'Sharing/Social Impact',
-                fullName: 'คนคิดเพื่อส่วนรวม',
-                strengths: 'สร้างวัฒนธรรมทีม',
-                risks: 'ขาดความเด็ดขาด',
-                roles: 'HRD, CSR, Leadership'
+                name: {
+                    th: 'Sharing/Social Impact - คนคิดเพื่อส่วนรวม',
+                    en: 'Sharing/Social Impact - Community-minded',
+                    zh: '分享/社会影响 - 具有社区意识'
+                },
+                strengths: {
+                    th: 'สร้างวัฒนธรรมทีม',
+                    en: 'Building team culture',
+                    zh: '建立团队文化'
+                },
+                risks: {
+                    th: 'ขาดความเด็ดขาด',
+                    en: 'Lack of decisiveness',
+                    zh: '缺乏果断性'
+                },
+                roles: {
+                    th: 'HRD, CSR, Leadership',
+                    en: 'HRD, CSR, Leadership',
+                    zh: '人力资源发展，企业社会责任，领导力'
+                }
             }
         };
 
         // คำแนะนำทีมสำหรับแต่ละประเภท
         const teamRecommendations = {
-            'G': 'ควรมีทีมที่มี I (Information) และ E (Execution) มาคุมแผนและลงมือ ระวังทีมที่มีแต่คนครีเอทีฟเหมือนกัน ควรตั้ง "Reality Partner" ที่ช่วย Ground Idea',
-            'E': 'ควรมีทีมที่มี I (Information) และ S (Sharing) คอยถ่วงสมดุลและรักษาคน ระวังทีมที่ไม่มีระบบ ควรตั้งระบบ Feedback & Review',
-            'N': 'ควรเสริมทีมด้วย G (Vision) และ I (Information) ระวังทีมที่พูดเยอะแต่ไม่ลงมือทำ ควรใช้ "Project Dashboard" ให้เห็นผลลัพธ์ชัดเจน',
-            'I': 'ควรมีทีมที่มี E (Execution) และ N (Networking) ระวังทีมที่วิเคราะห์แต่ไม่ลงมือ ควรใช้ KPI-based teamwork',
-            'U': 'ควรมีทีมที่มี S (Sharing) และ I (Information) ช่วยสร้างโครงสร้าง ระวังทีมที่ไม่มีระบบ ควรใช้ทีม Project Manager มาช่วยจัดการ',
-            'S': 'ควรเสริมทีมด้วย G (เป้าหมาย) และ E (Execution) ระวังทีมที่ขาดผู้นำเด็ดขาด ควรตั้งเป้าหมายชัดและวัดผลทีมแบบบวก'
+            'G': {
+                th: 'ควรมีทีมที่มี I (Information) และ E (Execution) มาคุมแผนและลงมือ ระวังทีมที่มีแต่คนครีเอทีฟเหมือนกัน ควรตั้ง "Reality Partner" ที่ช่วย Ground Idea',
+                en: 'Should have teams with I (Information) and E (Execution) to manage plans and implementation. Beware of teams with only creative people. Establish a "Reality Partner" to help ground ideas.',
+                zh: '应该有具备I（信息）和E（执行）能力的团队来管理计划和实施。注意避免只有创意人员的团队。建立"现实伙伴"来帮助落实想法。'
+            },
+            'E': {
+                th: 'ควรมีทีมที่มี I (Information) และ S (Sharing) คอยถ่วงสมดุลและรักษาคน ระวังทีมที่ไม่มีระบบ ควรตั้งระบบ Feedback & Review',
+                en: 'Should have teams with I (Information) and S (Sharing) to provide balance and maintain people. Beware of teams without systems. Establish Feedback & Review systems.',
+                zh: '应该有具备I（信息）和S（分享）能力的团队来提供平衡和维护人员。注意避免没有系统的团队。建立反馈和审查系统。'
+            },
+            'N': {
+                th: 'ควรเสริมทีมด้วย G (Vision) และ I (Information) ระวังทีมที่พูดเยอะแต่ไม่ลงมือทำ ควรใช้ "Project Dashboard" ให้เห็นผลลัพธ์ชัดเจน',
+                en: 'Should supplement teams with G (Vision) and I (Information). Beware of teams that talk a lot but dont take action. Use "Project Dashboard" to show clear results.',
+                zh: '应该用G（愿景）和I（信息）补充团队。注意避免说得多但行动少的团队。使用"项目仪表板"来显示清晰的结果。'
+            },
+            'I': {
+                th: 'ควรมีทีมที่มี E (Execution) และ N (Networking) ระวังทีมที่วิเคราะห์แต่ไม่ลงมือ ควรใช้ KPI-based teamwork',
+                en: 'Should have teams with E (Execution) and N (Networking). Beware of teams that analyze but dont take action. Use KPI-based teamwork.',
+                zh: '应该有具备E（执行）和N（人际网络）能力的团队。注意避免只分析不行动的团队。使用基于KPI的团队合作。'
+            },
+            'U': {
+                th: 'ควรมีทีมที่มี S (Sharing) และ I (Information) ช่วยสร้างโครงสร้าง ระวังทีมที่ไม่มีระบบ ควรใช้ทีม Project Manager มาช่วยจัดการ',
+                en: 'Should have teams with S (Sharing) and I (Information) to help create structure. Beware of teams without systems. Use Project Manager teams to help manage.',
+                zh: '应该有具备S（分享）和I（信息）能力的团队来帮助创建结构。注意避免没有系统的团队。使用项目经理团队来帮助管理。'
+            },
+            'S': {
+                th: 'ควรเสริมทีมด้วย G (เป้าหมาย) และ E (Execution) ระวังทีมที่ขาดผู้นำเด็ดขาด ควรตั้งเป้าหมายชัดและวัดผลทีมแบบบวก',
+                en: 'Should supplement teams with G (Goals) and E (Execution). Beware of teams lacking decisive leadership. Set clear goals and measure team results positively.',
+                zh: '应该用G（目标）和E（执行）补充团队。注意避免缺乏果断领导的团队。设定明确的目标并以积极的方式衡量团队结果。'
+            }
         };
 
+        // ตัวแปรเก็บภาษาปัจจุบัน
+        let currentLang = 'th';
+
+        // ฟังก์ชันเปลี่ยนภาษา
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // อัพเดทปุ่มภาษา
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // อัพเดทข้อความทั้งหมด
+            document.getElementById('main-title').textContent = translations[lang].mainTitle;
+            document.getElementById('sub-title').textContent = translations[lang].subTitle;
+            document.getElementById('about-title').textContent = translations[lang].aboutTitle;
+            document.getElementById('about-text-1').textContent = translations[lang].aboutText1;
+            document.getElementById('about-text-2').textContent = translations[lang].aboutText2;
+            document.getElementById('questions-title').textContent = translations[lang].questionsTitle;
+            document.getElementById('submit-btn').textContent = translations[lang].submitBtn;
+            document.getElementById('results-title').textContent = translations[lang].resultsTitle;
+            document.getElementById('primary-type-text').textContent = translations[lang].primaryTypeText;
+            document.getElementById('strengths-title').textContent = translations[lang].strengthsTitle;
+            document.getElementById('risks-title').textContent = translations[lang].risksTitle;
+            document.getElementById('team-title').textContent = translations[lang].teamTitle;
+            document.getElementById('roles-title').textContent = translations[lang].rolesTitle;
+            
+            // อัพเดท Likert Scale
+            updateLikertLabels();
+            
+            // สร้างแบบฟอร์มคำถามใหม่
+            createQuestionForm();
+        }
+
+        // อัพเดทป้าย Likert Scale
+        function updateLikertLabels() {
+            document.querySelectorAll('.likert-option').forEach((option, index) => {
+                const labels = option.querySelectorAll('.likert-label');
+                if (labels.length > 0) {
+                    const optionNum = (index % 5) + 1;
+                    labels[0].textContent = translations[currentLang][`likert${optionNum}`];
+                }
+            });
+        }
+
         // สร้างแบบฟอร์มคำถาม
-        const quizForm = document.getElementById('leadership-quiz');
-        
-        questions.forEach((question, index) => {
-            const questionDiv = document.createElement('div');
-            questionDiv.className = 'question';
+        function createQuestionForm() {
+            const quizForm = document.getElementById('leadership-quiz');
+            quizForm.innerHTML = '';
             
-            const questionText = document.createElement('div');
-            questionText.className = 'question-text';
-            questionText.textContent = `${index + 1}. ${question.text}`;
-            
-            const likertScale = document.createElement('div');
-            likertScale.className = 'likert-scale';
-            
-            // สร้างตัวเลือก 1-5
-            for (let i = 1; i <= 5; i++) {
-                const optionDiv = document.createElement('div');
-                optionDiv.className = 'likert-option';
+            questions[currentLang].forEach((question, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
                 
-                const input = document.createElement('input');
-                input.type = 'radio';
-                input.name = `q${index}`;
-                input.value = i;
-                input.required = true;
-                input.id = `q${index}_${i}`;
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = `${index + 1}. ${question.text}`;
                 
-                const label = document.createElement('label');
-                label.className = 'likert-label';
-                label.htmlFor = `q${index}_${i}`;
-                label.textContent = i === 1 ? 'ไม่เห็นด้วยเลย' : 
-                                  i === 2 ? 'ไม่เห็นด้วย' : 
-                                  i === 3 ? 'เฉยๆ' : 
-                                  i === 4 ? 'เห็นด้วย' : 'เห็นด้วยมาก';
+                const likertScale = document.createElement('div');
+                likertScale.className = 'likert-scale';
                 
-                optionDiv.appendChild(input);
-                optionDiv.appendChild(label);
-                likertScale.appendChild(optionDiv);
-            }
-            
-            questionDiv.appendChild(questionText);
-            questionDiv.appendChild(likertScale);
-            quizForm.appendChild(questionDiv);
+                // สร้างตัวเลือก 1-5
+                for (let i = 1; i <= 5; i++) {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'likert-option';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `q${index}`;
+                    input.value = i;
+                    input.required = true;
+                    input.id = `q${index}_${i}`;
+                    
+                    const label = document.createElement('label');
+                    label.className = 'likert-label';
+                    label.htmlFor = `q${index}_${i}`;
+                    label.textContent = translations[currentLang][`likert${i}`];
+                    
+                    optionDiv.appendChild(input);
+                    optionDiv.appendChild(label);
+                    likertScale.appendChild(optionDiv);
+                }
+                
+                questionDiv.appendChild(questionText);
+                questionDiv.appendChild(likertScale);
+                quizForm.appendChild(questionDiv);
+            });
+        }
+
+        // จัดการการเปลี่ยนภาษา
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                changeLanguage(this.dataset.lang);
+            });
         });
 
         // จัดการการส่งแบบฟอร์ม
         document.getElementById('submit-btn').addEventListener('click', function() {
+            const quizForm = document.getElementById('leadership-quiz');
             if (!quizForm.checkValidity()) {
-                alert('กรุณาตอบคำถามทั้งหมดก่อนส่งแบบทดสอบ');
+                alert(currentLang === 'th' ? 'กรุณาตอบคำถามทั้งหมดก่อนส่งแบบทดสอบ' : 
+                      currentLang === 'en' ? 'Please answer all questions before submitting the assessment' :
+                      '请在提交评估前回答所有问题');
                 return;
             }
             
@@ -475,17 +794,19 @@
             const scores = { G: 0, E: 0, N: 0, I: 0, U: 0, S: 0 };
             const questionCounts = { G: 0, E: 0, N: 0, I: 0, U: 0, S: 0 };
             
-            questions.forEach((question, index) => {
-                const selectedValue = document.querySelector(`input[name="q${index}"]:checked`).value;
-                scores[question.category] += parseInt(selectedValue);
-                questionCounts[question.category]++;
+            questions[currentLang].forEach((question, index) => {
+                const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                if (selectedOption) {
+                    scores[question.category] += parseInt(selectedOption.value);
+                    questionCounts[question.category]++;
+                }
             });
             
             // คำนวณคะแนนเฉลี่ยเป็นเปอร์เซ็นต์
             const percentages = {};
             Object.keys(scores).forEach(dimension => {
                 const maxScore = questionCounts[dimension] * 5;
-                percentages[dimension] = Math.round((scores[dimension] / maxScore) * 100);
+                percentages[dimension] = maxScore > 0 ? Math.round((scores[dimension] / maxScore) * 100) : 0;
             });
             
             // หามิติที่มีคะแนนสูงสุด
@@ -506,12 +827,12 @@
         // แสดงผลลัพธ์
         function showResults(percentages, primaryType) {
             document.getElementById('primary-type').textContent = 
-                `${primaryType} - ${dimensions[primaryType].name}: ${dimensions[primaryType].fullName}`;
+                `${primaryType} - ${dimensions[primaryType].name[currentLang]}`;
             
-            document.getElementById('strengths').textContent = dimensions[primaryType].strengths;
-            document.getElementById('risks').textContent = dimensions[primaryType].risks;
-            document.getElementById('suitable-roles').textContent = dimensions[primaryType].roles;
-            document.getElementById('team-recommendation').textContent = teamRecommendations[primaryType];
+            document.getElementById('strengths').textContent = dimensions[primaryType].strengths[currentLang];
+            document.getElementById('risks').textContent = dimensions[primaryType].risks[currentLang];
+            document.getElementById('suitable-roles').textContent = dimensions[primaryType].roles[currentLang];
+            document.getElementById('team-recommendation').textContent = teamRecommendations[primaryType][currentLang];
             
             // แสดงคะแนนแต่ละมิติ
             const dimensionScoresContainer = document.getElementById('dimension-scores');
@@ -524,7 +845,7 @@
                 scoreDiv.innerHTML = `
                     <div>${dimension}</div>
                     <div class="dimension-score-value">${percentages[dimension]}%</div>
-                    <div>${dimensions[dimension].name}</div>
+                    <div>${dimensions[dimension].name[currentLang].split(' - ')[0]}</div>
                 `;
                 
                 dimensionScoresContainer.appendChild(scoreDiv);
@@ -549,19 +870,24 @@
                 window.radarChart.destroy();
             }
             
+            // สร้าง label สำหรับเรดาร์ชาร์ตตามภาษา
+            const radarLabels = [
+                'G - Game Changer',
+                'E - Entrepreneur', 
+                'N - Networking',
+                'I - Information',
+                'U - Unique/Creative',
+                'S - Sharing/Social'
+            ];
+            
             window.radarChart = new Chart(ctx, {
                 type: 'radar',
                 data: {
-                    labels: [
-                        'Game Changer (G)',
-                        'Entrepreneur (E)',
-                        'Networking (N)',
-                        'Information (I)',
-                        'Unique/Creative (U)',
-                        'Sharing/Social (S)'
-                    ],
+                    labels: radarLabels,
                     datasets: [{
-                        label: 'คะแนนสไตล์ผู้นำ (%)',
+                        label: currentLang === 'th' ? 'คะแนนสไตล์ผู้นำ (%)' : 
+                               currentLang === 'en' ? 'Leadership Style Score (%)' :
+                               '领导风格得分 (%)',
                         data: [
                             percentages.G,
                             percentages.E,
@@ -596,6 +922,11 @@
                 }
             });
         }
+
+        // เริ่มต้นสร้างแบบฟอร์มเมื่อโหลดหน้า
+        document.addEventListener('DOMContentLoaded', function() {
+            createQuestionForm();
+        });
     </script>
 </body>
 </html>
