@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบวิเคราะห์สไตล์ผู้นำองค์กร - GeniusX Model</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            margin: 20px 0 15px;
+            color: var(--primary);
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .dimension-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .dimension-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .dimension-card .dimension-code {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .question-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            max-width: 600px;
+        }
+        
+        .likert-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .likert-option input {
+            margin-bottom: 5px;
+        }
+        
+        .likert-label {
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--primary);
+        }
+        
+        .results-section {
+            display: none;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-top: 30px;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .radar-chart-container {
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .profile-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .team-recommendation {
+            background-color: #e8f4fc;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .dimension-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .dimension-score {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .dimension-score-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+        
+        .primary-type {
+            background-color: #e8f4fc;
+            border: 2px solid var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .dimensions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .likert-scale {
+                flex-wrap: wrap;
+            }
+            
+            .likert-option {
+                flex: 0 0 33.333%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>แบบทดสอบวิเคราะห์สไตล์ผู้นำองค์กร</h1>
+            <p>ค้นหาว่าคุณคือผู้นำประเภทใดตาม GeniusX Model</p>
+        </header>
+        
+        <section class="intro">
+            <h2>เกี่ยวกับแบบทดสอบ</h2>
+            <p>แบบทดสอบนี้จะช่วยวิเคราะห์สไตล์การเป็นผู้นำของคุณตาม GeniusX Model ซึ่งแบ่งผู้นำออกเป็น 6 มิติหลัก (G, E, N, I, U, S) เพื่อช่วยให้คุณเข้าใจจุดแข็ง จุดที่ต้องพัฒนาของตัวเอง และสามารถสร้างทีมงานที่เสริมจุดแข็งของคุณได้อย่างมีประสิทธิภาพ</p>
+            <p>แบบทดสอบประกอบด้วย 36 คำถาม กรุณาตอบตามความเป็นจริงของคุณมากที่สุด โดยให้คะแนนจาก 1 (ไม่เห็นด้วยเลย) ถึง 5 (เห็นด้วยมาก)</p>
+        </section>
+        
+        <section class="question-section">
+            <h2>คำถามแบบทดสอบ</h2>
+            <form id="leadership-quiz">
+                <!-- คำถามจะถูกเพิ่มโดย JavaScript -->
+            </form>
+            <button type="button" id="submit-btn" class="submit-btn">วิเคราะห์ผลลัพธ์</button>
+        </section>
+        
+        <section id="results-section" class="results-section">
+            <div class="results-header">
+                <h2>ผลการวิเคราะห์สไตล์ผู้นำของคุณ</h2>
+                <p>สไตล์หลัก: <span id="primary-type"></span></p>
+            </div>
+            
+            <div class="radar-chart-container">
+                <canvas id="radar-chart"></canvas>
+            </div>
+            
+            <div class="dimension-scores" id="dimension-scores">
+                <!-- คะแนนแต่ละมิติจะถูกเพิ่มโดย JavaScript -->
+            </div>
+            
+            <div class="profile-details">
+                <div class="profile-card">
+                    <h3>จุดแข็งหลัก</h3>
+                    <p id="strengths"></p>
+                </div>
+                <div class="profile-card">
+                    <h3>จุดที่ต้องระวัง</h3>
+                    <p id="risks"></p>
+                </div>
+            </div>
+            
+            <div class="team-recommendation">
+                <h3>คำแนะนำการสร้างทีม</h3>
+                <p id="team-recommendation"></p>
+            </div>
+            
+            <div class="profile-card">
+                <h3>บทบาทที่เหมาะสม</h3>
+                <p id="suitable-roles"></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ข้อมูลคำถามแบ่งตามหมวด
+        const questions = [
+            // G - Game Changer (6 คำถาม)
+            { category: 'G', text: 'ผมมักมองเห็นโอกาสใหม่ๆ ที่คนอื่นยังไม่เห็น' },
+            { category: 'G', text: 'ผมชอบคิดถึงอนาคตและแนวโน้มที่จะเกิดขึ้น' },
+            { category: 'G', text: 'ผมมักมีวิสัยทัศน์ที่ชัดเจนเกี่ยวกับทิศทางขององค์กร' },
+            { category: 'G', text: 'ผมชอบท้าทายแนวคิดและวิธีการเดิมๆ' },
+            { category: 'G', text: 'ผมเชื่อว่าการเปลี่ยนแปลงเป็นสิ่งจำเป็นสำหรับความสำเร็จ' },
+            { category: 'G', text: 'ผมมักเป็นคนเสนอไอเดียใหม่ๆ ก่อนใคร' },
+            
+            // E - Entrepreneur (6 คำถาม)
+            { category: 'E', text: 'ผมรู้สึกกระตือรือร้นเมื่อได้เริ่มโปรเจกต์ใหม่แม้ยังไม่มีข้อมูลครบ' },
+            { category: 'E', text: 'ผมตัดสินใจได้รวดเร็วเมื่อมีโอกาสทางธุรกิจ' },
+            { category: 'E', text: 'ผมไม่กล้าเสี่ยงเมื่อเห็นโอกาสที่ดี' },
+            { category: 'E', text: 'ผมชอบลงมือทำมากกว่าคิดวิเคราะห์นานๆ' },
+            { category: 'E', text: 'ผมรู้สึกไม่สบายใจเมื่อต้องรอคอยการตัดสินใจ' },
+            { category: 'E', text: 'ผมมักเป็นคนเริ่มต้นโครงการใหม่ๆ ในองค์กร' },
+            
+            // N - Networking (6 คำถาม)
+            { category: 'N', text: 'ผมเชื่อว่าความสำเร็จมาจากเครือข่ายที่ดีมากกว่าทำงานคนเดียว' },
+            { category: 'N', text: 'ผมรู้สึกมีความสุขเมื่อได้พบปะผู้คนใหม่ๆ' },
+            { category: 'N', text: 'ผมสามารถสร้างความสัมพันธ์ที่ดีกับคนได้อย่างรวดเร็ว' },
+            { category: 'N', text: 'ผมมักเป็นคนประสานงานระหว่างทีมหรือหน่วยงานต่างๆ' },
+            { category: 'N', text: 'ผมเชื่อว่าการทำงานเป็นทีมสำคัญกว่าการทำงานเดี่ยว' },
+            { category: 'N', text: 'ผมใช้เวลาส่วนใหญ่ในการสื่อสารกับคนทั้งในและนอกองค์กร' },
+            
+            // I - Information (6 คำถาม)
+            { category: 'I', text: 'ผมไม่ตัดสินใจจนกว่าจะวิเคราะห์ข้อมูลครบถ้วน' },
+            { category: 'I', text: 'ผมชอบทำงานกับข้อมูลและตัวเลข' },
+            { category: 'I', text: 'ผมมักตรวจสอบความถูกต้องของข้อมูลก่อนนำไปใช้' },
+            { category: 'I', text: 'ผมรู้สึกไม่สบายใจเมื่อต้องตัดสินใจโดยไม่มีข้อมูลเพียงพอ' },
+            { category: 'I', text: 'ผมเชื่อว่าการตัดสินใจที่ดีต้องอาศัยข้อมูลที่ถูกต้อง' },
+            { category: 'I', text: 'ผมมักเป็นคนที่ทีมมาขอคำปรึกษาในเรื่องข้อมูลและข้อเท็จจริง' },
+            
+            // U - Unique/Creative (6 คำถาม)
+            { category: 'U', text: 'ผมมักหาวิธีใหม่ๆ ที่แตกต่างจากสิ่งที่มีอยู่แล้ว' },
+            { category: 'U', text: 'ผมชอบสร้างสรรค์สิ่งใหม่ที่ไม่เหมือนใคร' },
+            { category: 'U', text: 'ผมรู้สึกเบื่อกับงานประจำหรือวิธีการเดิมๆ' },
+            { category: 'U', text: 'ผมมักมีแนวทางหรือวิธีการที่เป็นเอกลักษณ์ของตัวเอง' },
+            { category: 'U', text: 'ผมเชื่อว่าความคิดสร้างสรรค์สำคัญกว่าการทำตามกฎเกณฑ์' },
+            { category: 'U', text: 'ผมชอบท้าทายบรรทัดฐานและวิธีการเดิมๆ' },
+            
+            // S - Sharing/Social Impact (6 คำถาม)
+            { category: 'S', text: 'ผมมักให้ความสำคัญกับความสุขของทีมมากกว่าผลลัพธ์ระยะสั้น' },
+            { category: 'S', text: 'ผมเชื่อว่าองค์กรควรมีส่วนร่วมกับสังคมและชุมชน' },
+            { category: 'S', text: 'ผมมักพิจารณาผลกระทบต่อผู้มีส่วนได้ส่วนเสียก่อนตัดสินใจ' },
+            { category: 'S', text: 'ผมรู้สึกเป็นสุขเมื่อได้ช่วยเหลือผู้อื่นให้ประสบความสำเร็จ' },
+            { category: 'S', text: 'ผมเชื่อว่าการสร้างวัฒนธรรมองค์กรที่ดีสำคัญกว่าผลกำไร' },
+            { category: 'S', text: 'ผมมักเป็นคนที่ทีมมาขอคำปรึกษาในเรื่องส่วนตัว' }
+        ];
+
+        // ข้อมูลแต่ละมิติ
+        const dimensions = {
+            'G': {
+                name: 'Game Changer',
+                fullName: 'คนมีวิสัยทัศน์ มองอนาคต',
+                strengths: 'สร้างไอเดีย, คิดนอกกรอบ',
+                risks: 'ขาดความละเอียด',
+                roles: 'ผู้นำเชิงกลยุทธ์, Visionary'
+            },
+            'E': {
+                name: 'Entrepreneur',
+                fullName: 'นักลงมือจริง มีพลัง',
+                strengths: 'ตัดสินใจไว, กล้าเสี่ยง',
+                risks: 'ขาดการวางแผนระยะยาว',
+                roles: 'ผู้ขับเคลื่อน, Project Leader'
+            },
+            'N': {
+                name: 'Networking',
+                fullName: 'คนมนุษย์สัมพันธ์ เชื่อมโยงคน',
+                strengths: 'สร้างความร่วมมือ',
+                risks: 'ถูกครอบงำง่าย',
+                roles: 'Sales, PR, HR, Partnering'
+            },
+            'I': {
+                name: 'Information',
+                fullName: 'นักวิเคราะห์ข้อมูล, คิดเป็นระบบ',
+                strengths: 'วางแผนแม่น, รู้รอบ',
+                risks: 'ตัดสินใจช้า',
+                roles: 'Data Analyst, Planner'
+            },
+            'U': {
+                name: 'Unique/Creative',
+                fullName: 'คนสร้างสรรค์ มีสไตล์เฉพาะตัว',
+                strengths: 'สร้างแบรนด์, คิดต่าง',
+                risks: 'ไม่ชอบกฎ',
+                roles: 'Branding, Innovation'
+            },
+            'S': {
+                name: 'Sharing/Social Impact',
+                fullName: 'คนคิดเพื่อส่วนรวม',
+                strengths: 'สร้างวัฒนธรรมทีม',
+                risks: 'ขาดความเด็ดขาด',
+                roles: 'HRD, CSR, Leadership'
+            }
+        };
+
+        // คำแนะนำทีมสำหรับแต่ละประเภท
+        const teamRecommendations = {
+            'G': 'ควรมีทีมที่มี I (Information) และ E (Execution) มาคุมแผนและลงมือ ระวังทีมที่มีแต่คนครีเอทีฟเหมือนกัน ควรตั้ง "Reality Partner" ที่ช่วย Ground Idea',
+            'E': 'ควรมีทีมที่มี I (Information) และ S (Sharing) คอยถ่วงสมดุลและรักษาคน ระวังทีมที่ไม่มีระบบ ควรตั้งระบบ Feedback & Review',
+            'N': 'ควรเสริมทีมด้วย G (Vision) และ I (Information) ระวังทีมที่พูดเยอะแต่ไม่ลงมือทำ ควรใช้ "Project Dashboard" ให้เห็นผลลัพธ์ชัดเจน',
+            'I': 'ควรมีทีมที่มี E (Execution) และ N (Networking) ระวังทีมที่วิเคราะห์แต่ไม่ลงมือ ควรใช้ KPI-based teamwork',
+            'U': 'ควรมีทีมที่มี S (Sharing) และ I (Information) ช่วยสร้างโครงสร้าง ระวังทีมที่ไม่มีระบบ ควรใช้ทีม Project Manager มาช่วยจัดการ',
+            'S': 'ควรเสริมทีมด้วย G (เป้าหมาย) และ E (Execution) ระวังทีมที่ขาดผู้นำเด็ดขาด ควรตั้งเป้าหมายชัดและวัดผลทีมแบบบวก'
+        };
+
+        // สร้างแบบฟอร์มคำถาม
+        const quizForm = document.getElementById('leadership-quiz');
+        
+        questions.forEach((question, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            
+            const questionText = document.createElement('div');
+            questionText.className = 'question-text';
+            questionText.textContent = `${index + 1}. ${question.text}`;
+            
+            const likertScale = document.createElement('div');
+            likertScale.className = 'likert-scale';
+            
+            // สร้างตัวเลือก 1-5
+            for (let i = 1; i <= 5; i++) {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'likert-option';
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `q${index}`;
+                input.value = i;
+                input.required = true;
+                input.id = `q${index}_${i}`;
+                
+                const label = document.createElement('label');
+                label.className = 'likert-label';
+                label.htmlFor = `q${index}_${i}`;
+                label.textContent = i === 1 ? 'ไม่เห็นด้วยเลย' : 
+                                  i === 2 ? 'ไม่เห็นด้วย' : 
+                                  i === 3 ? 'เฉยๆ' : 
+                                  i === 4 ? 'เห็นด้วย' : 'เห็นด้วยมาก';
+                
+                optionDiv.appendChild(input);
+                optionDiv.appendChild(label);
+                likertScale.appendChild(optionDiv);
+            }
+            
+            questionDiv.appendChild(questionText);
+            questionDiv.appendChild(likertScale);
+            quizForm.appendChild(questionDiv);
+        });
+
+        // จัดการการส่งแบบฟอร์ม
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            if (!quizForm.checkValidity()) {
+                alert('กรุณาตอบคำถามทั้งหมดก่อนส่งแบบทดสอบ');
+                return;
+            }
+            
+            // คำนวณคะแนน
+            const scores = { G: 0, E: 0, N: 0, I: 0, U: 0, S: 0 };
+            const questionCounts = { G: 0, E: 0, N: 0, I: 0, U: 0, S: 0 };
+            
+            questions.forEach((question, index) => {
+                const selectedValue = document.querySelector(`input[name="q${index}"]:checked`).value;
+                scores[question.category] += parseInt(selectedValue);
+                questionCounts[question.category]++;
+            });
+            
+            // คำนวณคะแนนเฉลี่ยเป็นเปอร์เซ็นต์
+            const percentages = {};
+            Object.keys(scores).forEach(dimension => {
+                const maxScore = questionCounts[dimension] * 5;
+                percentages[dimension] = Math.round((scores[dimension] / maxScore) * 100);
+            });
+            
+            // หามิติที่มีคะแนนสูงสุด
+            let primaryType = 'G';
+            let maxPercentage = 0;
+            
+            Object.keys(percentages).forEach(dimension => {
+                if (percentages[dimension] > maxPercentage) {
+                    maxPercentage = percentages[dimension];
+                    primaryType = dimension;
+                }
+            });
+            
+            // แสดงผลลัพธ์
+            showResults(percentages, primaryType);
+        });
+
+        // แสดงผลลัพธ์
+        function showResults(percentages, primaryType) {
+            document.getElementById('primary-type').textContent = 
+                `${primaryType} - ${dimensions[primaryType].name}: ${dimensions[primaryType].fullName}`;
+            
+            document.getElementById('strengths').textContent = dimensions[primaryType].strengths;
+            document.getElementById('risks').textContent = dimensions[primaryType].risks;
+            document.getElementById('suitable-roles').textContent = dimensions[primaryType].roles;
+            document.getElementById('team-recommendation').textContent = teamRecommendations[primaryType];
+            
+            // แสดงคะแนนแต่ละมิติ
+            const dimensionScoresContainer = document.getElementById('dimension-scores');
+            dimensionScoresContainer.innerHTML = '';
+            
+            Object.keys(percentages).forEach(dimension => {
+                const scoreDiv = document.createElement('div');
+                scoreDiv.className = `dimension-score ${dimension === primaryType ? 'primary-type' : ''}`;
+                
+                scoreDiv.innerHTML = `
+                    <div>${dimension}</div>
+                    <div class="dimension-score-value">${percentages[dimension]}%</div>
+                    <div>${dimensions[dimension].name}</div>
+                `;
+                
+                dimensionScoresContainer.appendChild(scoreDiv);
+            });
+            
+            // สร้างเรดาร์ชาร์ต
+            createRadarChart(percentages);
+            
+            // แสดงส่วนผลลัพธ์
+            document.getElementById('results-section').style.display = 'block';
+            
+            // เลื่อนไปยังผลลัพธ์
+            document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // สร้างเรดาร์ชาร์ต
+        function createRadarChart(percentages) {
+            const ctx = document.getElementById('radar-chart').getContext('2d');
+            
+            // ตรวจสอบว่ามี Chart instance เก่าหรือไม่ และลบออกถ้ามี
+            if (window.radarChart instanceof Chart) {
+                window.radarChart.destroy();
+            }
+            
+            window.radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        'Game Changer (G)',
+                        'Entrepreneur (E)',
+                        'Networking (N)',
+                        'Information (I)',
+                        'Unique/Creative (U)',
+                        'Sharing/Social (S)'
+                    ],
+                    datasets: [{
+                        label: 'คะแนนสไตล์ผู้นำ (%)',
+                        data: [
+                            percentages.G,
+                            percentages.E,
+                            percentages.N,
+                            percentages.I,
+                            percentages.U,
+                            percentages.S
+                        ],
+                        backgroundColor: 'rgba(52, 152, 219, 0.2)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        pointBackgroundColor: 'rgba(52, 152, 219, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(52, 152, 219, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
